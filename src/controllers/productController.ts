@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
 import { productService } from "../services/productService";
-import { Product } from "../models";
 import { getPagination } from "../helpers/getPagination";
 
 export const productController={
