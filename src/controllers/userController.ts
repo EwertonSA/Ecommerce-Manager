@@ -26,6 +26,8 @@ if(error)return res.status(400).json({message:error.message})
 if(!isSame) return res.status(401).json({message:"Senha inválida"})
 const payload={id:user.id,name:user.name,email:user.email}
 const token=await jwtService.signToken(payload,'1d')
+console.log('payload:',payload)
+console.log('token:',token)
 return res.json({authenticated:true,...payload,token})
 })
 } catch (error) {

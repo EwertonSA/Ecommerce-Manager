@@ -21,8 +21,11 @@ if(error instanceof Error) return res.status(400).json({message:error.message})
 }
 },
 create:async(req:Request,res:Response)=>{
-const {id}=req.params
-const {customerId,street,number,neighborhood,complement, state,city,country,zipCode,isDefault}=req.body
+const {street,number,neighborhood,complement, state,city,country,zipCode,isDefault}=req.body
+const customerId=(req as any).user?.id 
+if(!customerId){
+return res.status(401).json({message:"Usuário não identificado por token"})
+}
 try {
 const address= await AddressService.createAddress(
 {customerId,street,number,complement,neighborhood,state,city,country,zipCode,isDefault})
@@ -30,5 +33,6 @@ res.status(201).json(address)
 } catch (error) {
 if(error instanceof Error) return res.status(400).json({message:error.message})  
 }
+return res.status(500).json({ message: 'Erro interno no servidor' })
 }
 }
