@@ -3,6 +3,7 @@ import { categoriesController } from './controllers/categoriesController'
 import { productController } from './controllers/productController'
 import { userController } from './controllers/userController'
 import { ensureAuth } from './middlewares/auth'
+import { AddressController } from './controllers/addressController'
 export const router= express.Router()
 //Categories
 router.get('/categories',categoriesController.index)
@@ -18,5 +19,8 @@ router.get('/users/current',ensureAuth,userController.show)
 router.put('/users/current',ensureAuth,userController.update)
 router.put('/users/current/password',ensureAuth,userController.updatePassword)
 
+router.get('/address',AddressController.index)
+router.post('/address',AddressController.create)
+router.get('/address/:id',AddressController.show)
 router.post('/auth/register',userController.register)
 router.post("/auth/login",userController.login)

@@ -22,16 +22,13 @@ if(error instanceof Error) return res.status(400).json({message:error.message})
 },
 create:async(req:Request,res:Response)=>{
 const {id}=req.params
-const {customerId,street,number,neighborhood,state,city,country,zipCode,isDefault}=req.body
+const {customerId,street,number,neighborhood,complement, state,city,country,zipCode,isDefault}=req.body
 try {
-const address= await AddressService.createAddress({id,customerId,street,number,neighborhood,state,city,country,zipCode,isDefault})
+const address= await AddressService.createAddress(
+{customerId,street,number,complement,neighborhood,state,city,country,zipCode,isDefault})
+res.status(201).json(address)
 } catch (error) {
 if(error instanceof Error) return res.status(400).json({message:error.message})  
-}
-try {
-
-} catch (error) {
-
 }
 }
 }
