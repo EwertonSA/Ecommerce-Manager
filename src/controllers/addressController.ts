@@ -22,10 +22,10 @@ if(error instanceof Error) return res.status(400).json({message:error.message})
 },
 create:async(req:Request,res:Response)=>{
 const {street,number,neighborhood,complement, state,city,country,zipCode,isDefault}=req.body
-const customerId=(req as any).user?.id 
+const customerId=(req as any).customer?.id 
+console.log(customerId)
 if(!customerId){
-return res.status(401).json({message:"Usuário não identificado por token"})
-}
+return res.status(401).json({message:"Usuário não identificado por token"})}
 try {
 const address= await AddressService.createAddress(
 {customerId,street,number,complement,neighborhood,state,city,country,zipCode,isDefault})

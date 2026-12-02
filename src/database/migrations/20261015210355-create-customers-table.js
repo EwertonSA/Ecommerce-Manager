@@ -9,8 +9,10 @@ name:{allowNull:false,type:Sequelize.DataTypes.STRING},
 email:{allowNull:false,unique:true,type:Sequelize.DataTypes.STRING},
 password:{allowNull:false,type:Sequelize.DataTypes.STRING},
 phone:{allowNull:false,type:Sequelize.DataTypes.STRING},
+role:{allowNull:false,type:Sequelize.DataTypes.STRING},
 created_at:{allowNull:false,type:Sequelize.DataTypes.DATE},
 updated_at:{allowNull:false,type:Sequelize.DataTypes.DATE}
+
 })
 },
 

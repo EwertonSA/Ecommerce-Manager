@@ -7,7 +7,7 @@ id:number
 name:string
 email:string
 password:string
-role:'admin'|'user'
+role:'admin'
 }
 export interface UserCreationAttributes extends Optional<UserAttributes,'id'>{}
 export interface UserInstance extends Model<UserAttributes,UserCreationAttributes>,UserAttributes
@@ -17,7 +17,7 @@ id:{allowNull:false,primaryKey:true,autoIncrement:true,type:DataTypes.INTEGER},
 name:{allowNull:false,type:DataTypes.STRING},
 email:{allowNull:false,unique:true,type:DataTypes.STRING},
 password:{allowNull:false,type:DataTypes.STRING},
-role:{allowNull:false, type:DataTypes.STRING,validate:{isIn:[['admin','user']]}},
+role:{allowNull:false, type:DataTypes.STRING, defaultValue:'admin',validate:{isIn:[['admin']]}},
 },{
 hooks:{beforeSave:async(user)=>{if(user.isNewRecord||user.changed('password')){
 user.password=await bcrypt.hash(user.password.toString(),10)
