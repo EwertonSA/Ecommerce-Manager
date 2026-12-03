@@ -14,7 +14,7 @@ createAddress:async(value:AddressCreationAttributes)=>{
 const address=await Address.create(value)
 return address
 },
-update:async(id:string,value:AddressCreationAttributes)=>{
+update:async(id:number,value:AddressCreationAttributes)=>{
 const [rows,updated]= await Address.update(value,{where:{id}, returning:true})
 return updated[0]
 }

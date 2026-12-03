@@ -22,7 +22,8 @@ router.put('/users/current/password',ensureAuth,userController.updatePassword)
 
 router.get('/address',AddressController.index)
 router.post('/address',ensureAuth, AddressController.create)
-router.get('/address/:id',AddressController.show)
+router.get('/address/:id',ensureAuth,AddressController.show)
+router.put('/address/:id',ensureAuth,AddressController.update)
 
 router.post('/customer/register',customerController.register)
 router.post("/customer/login",customerController.login)

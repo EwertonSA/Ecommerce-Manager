@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { AddressService } from "../services/AddressService";
+import { authenticatedRequest } from "../middlewares/auth";
 
 export const AddressController={
 index:async(req:Request,res:Response)=>{
@@ -34,5 +35,16 @@ res.status(201).json(address)
 if(error instanceof Error) return res.status(400).json({message:error.message})  
 }
 return res.status(500).json({ message: 'Erro interno no servidor' })
+},
+update:async(req:authenticatedRequest,res:Response)=>{
+const id=Number(req.params.id)
+const customerId=req.customer!.id
+const {street,number,complement,neighborhood,city,state,zipCode,country,isDefault}=req.body
+try {
+const response=await AddressService.update(id,{customerId,street,number,complement,neighborhood,city,state,zipCode,country,isDefault})
+return res.status(200).json(response)
+} catch (error) {
+if(error instanceof Error) return res.status(400).json({message:error.message}) 
+}
 }
 }

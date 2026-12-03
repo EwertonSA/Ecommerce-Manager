@@ -27,7 +27,6 @@ const payload={customerId:customer.id,name:customer.name,email:customer.email}
 console.log('payload',payload)
 const token=await jwtService.signToken(payload,'1d')
 const test= res.json({authenticated:true,...payload,token})
-
 return test
 })
 } catch (error) {
